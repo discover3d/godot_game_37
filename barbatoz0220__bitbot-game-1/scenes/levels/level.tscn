@@ -1,0 +1,26 @@
+[gd_scene load_steps=7 format=3 uid="uid://mwipukqdinot"]
+
+[ext_resource type="Script" path="res://scripts/Level.gd" id="1_61dgl"]
+[ext_resource type="PackedScene" uid="uid://bd6eyxecgkr1r" path="res://scenes/player/player.tscn" id="1_pfpk1"]
+[ext_resource type="Texture2D" uid="uid://baudxfojkiaqt" path="res://icon.svg" id="1_vpusv"]
+[ext_resource type="Texture2D" uid="uid://bgfwkgcf6fvtr" path="res://graphics/car/main.png" id="2_vxb8r"]
+[ext_resource type="PackedScene" uid="uid://lba47y0un54o" path="res://scenes/bed.tscn" id="3_6581y"]
+[ext_resource type="Script" path="res://scripts/Logo.gd" id="4_tkfdh"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_61dgl")
+
+[node name="Bed" parent="." instance=ExtResource("3_6581y")]
+
+[node name="Car" type="Sprite2D" parent="."]
+position = Vector2(285, 661)
+scale = Vector2(0.862683, 0.862683)
+texture = ExtResource("2_vxb8r")
+
+[node name="Player" parent="." instance=ExtResource("1_pfpk1")]
+position = Vector2(475, 51)
+
+[node name="Logo" type="Sprite2D" parent="."]
+position = Vector2(571, 0)
+texture = ExtResource("1_vpusv")
+script = ExtResource("4_tkfdh")

@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://cd5li3xhjryut"]
+
+[ext_resource type="Texture2D" uid="uid://ch4vrg4atpwb8" path="res://World/Bush.png" id="1_hdhfn"]
+[ext_resource type="Script" path="res://Player/Player.cs" id="2_lxh0m"]
+[ext_resource type="Texture2D" uid="uid://rpppbpyx6ew3" path="res://Player/Player.png" id="2_yv8uo"]
+
+[node name="World" type="Node2D"]
+
+[node name="Bush" type="Sprite2D" parent="."]
+position = Vector2(31, 89)
+texture = ExtResource("1_hdhfn")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(36, 68)
+script = ExtResource("2_lxh0m")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture = ExtResource("2_yv8uo")
+hframes = 62

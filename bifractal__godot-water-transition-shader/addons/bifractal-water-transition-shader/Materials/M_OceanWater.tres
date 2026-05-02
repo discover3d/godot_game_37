@@ -1,0 +1,36 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://lh4ofdjxpnvr"]
+
+[ext_resource type="Shader" path="res://addons/bifractal-water-transition-shader/materials/SHD_OceanWater.gdshader" id="1"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_616tr"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eyc7q"]
+seamless = true
+noise = SubResource("FastNoiseLite_616tr")
+
+[sub_resource type="FastNoiseLite" id="6"]
+
+[sub_resource type="NoiseTexture2D" id="7"]
+width = 1024
+height = 1024
+seamless = true
+as_normal_map = true
+noise = SubResource("6")
+
+[resource]
+render_priority = -128
+shader = ExtResource("1")
+shader_parameter/roughness = 0.1
+shader_parameter/metallic = 0.5
+shader_parameter/alphaEdgeFadeIntensity = 0.35
+shader_parameter/underWaterDepthExponent = 6.0
+shader_parameter/underWaterColor = Color(0, 0.25, 0.25, 1)
+shader_parameter/uvScale = 20.0
+shader_parameter/waterNormalScaleUV = 2.0
+shader_parameter/waterNormalTimeScale1 = 0.005
+shader_parameter/waterNormalTimeScale2 = 0.0035
+shader_parameter/foamFadeSize = 0.15
+shader_parameter/foamColor = Color(0.18, 0.18, 0.18, 1)
+shader_parameter/foamNormalIntensity = 0.4
+shader_parameter/waterNormal = SubResource("7")
+shader_parameter/foamTexture = SubResource("NoiseTexture2D_eyc7q")

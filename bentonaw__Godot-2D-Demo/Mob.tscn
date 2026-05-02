@@ -1,0 +1,86 @@
+[gd_scene load_steps=10 format=3 uid="uid://dwddapg2mu75n"]
+
+[ext_resource type="Texture2D" uid="uid://coug4x6aijhrw" path="res://art/enemyFlyingAlt_1.png" id="1_757vw"]
+[ext_resource type="Texture2D" uid="uid://bb7e3xl0hx6ho" path="res://art/enemyFlyingAlt_2.png" id="2_8xfb1"]
+[ext_resource type="Texture2D" uid="uid://c0v5mdnt04vn8" path="res://art/enemySwimming_1.png" id="3_w1x8c"]
+[ext_resource type="Texture2D" uid="uid://bulwk7hg4k6x1" path="res://art/enemySwimming_2.png" id="4_w0hjs"]
+[ext_resource type="Texture2D" uid="uid://cel7hkddl5n56" path="res://art/enemyWalking_1.png" id="5_mx1eo"]
+[ext_resource type="Texture2D" uid="uid://b2ds4j53pbgfg" path="res://art/enemyWalking_2.png" id="6_nyfa0"]
+
+[sub_resource type="CSharpScript" id="CSharpScript_jmtb0"]
+script/source = "using Godot;
+using System;
+
+public partial class mob : RigidBody2D
+{
+	// Called when the node enters the scene tree for the first time.
+	public override void _Ready()
+	{
+	}
+
+	// Called every frame. 'delta' is the elapsed time since the previous frame.
+	public override void _Process(double delta)
+	{
+	}
+}
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k7xxu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_757vw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_8xfb1")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_w1x8c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_w0hjs")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_mx1eo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nyfa0")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_647ev"]
+radius = 37.0
+height = 86.0
+
+[node name="Mob" type="RigidBody2D"]
+collision_mask = 0
+gravity_scale = 0.0
+script = SubResource("CSharpScript_jmtb0")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_k7xxu")
+animation = &"fly"
+frame_progress = 0.833662
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_647ev")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnVisibleOnScreenNotifier2DScreenExited"]

@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5qovqcft1lde"]
+
+[ext_resource type="Script" path="res://addons/bimbus/main_panel.gd" id="1_hn5c8"]
+
+[node name="Bimbus Chat" type="VBoxContainer"]
+anchors_preset = -1
+anchor_right = 1.085
+anchor_bottom = 1.05
+offset_right = -113.92
+offset_bottom = -113.4
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_hn5c8")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+fit_content = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+text = "Send"

@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://bd6eyxecgkr1r"]
+
+[ext_resource type="Texture2D" uid="uid://dckvjrxanhcu0" path="res://graphics/player/player.png" id="1_4408w"]
+[ext_resource type="Script" path="res://scripts/Player.gd" id="1_bosj6"]
+[ext_resource type="Texture2D" uid="uid://bknbnui2ntbso" path="res://graphics/projectiles/blue.png" id="2_lbho2"]
+[ext_resource type="Texture2D" uid="uid://bpleq4m5wbn0l" path="res://graphics/projectiles/grenade.png" id="3_4ilq4"]
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_bosj6")
+
+[node name="PlayerImage" type="Sprite2D" parent="."]
+position = Vector2(204, 204)
+rotation = 1.5708
+texture = ExtResource("1_4408w")
+
+[node name="LaserImage" type="Sprite2D" parent="PlayerImage"]
+position = Vector2(17, -199)
+texture = ExtResource("2_lbho2")
+
+[node name="GrenadeImage" type="Sprite2D" parent="PlayerImage"]
+position = Vector2(16.8295, -383.444)
+scale = Vector2(0.348716, 0.348716)
+texture = ExtResource("3_4ilq4")

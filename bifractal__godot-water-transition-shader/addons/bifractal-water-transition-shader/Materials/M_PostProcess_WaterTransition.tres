@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://bet4qiiejvwxj"]
+
+[ext_resource type="Texture2D" uid="uid://cajjy26v38lyv" path="res://addons/bifractal-water-transition-shader/materials/T_UnderwaterRefractionNoise.tres" id="1"]
+[ext_resource type="Shader" path="res://addons/bifractal-water-transition-shader/materials/SHD_PostProcess_WaterTransition.gdshader" id="2"]
+
+[resource]
+shader = ExtResource("2")
+shader_parameter/water_line_color = Color(0.1, 0.25, 0.4, 1)
+shader_parameter/underwater_color = Color(0, 0.25, 0.25, 1)
+shader_parameter/underwater_blur_lod = 2.0
+shader_parameter/underwater_refraction_noise = ExtResource("1")

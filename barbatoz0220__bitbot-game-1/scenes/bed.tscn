@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://lba47y0un54o"]
+
+[ext_resource type="Texture2D" uid="uid://dj46tlqlwllqw" path="res://graphics/objects/bed.png" id="1_ydkou"]
+[ext_resource type="Texture2D" uid="uid://c3bd63us6j1cd" path="res://graphics/objects/pillow_small.png" id="2_gux4i"]
+[ext_resource type="Texture2D" uid="uid://bcgrm53vwpjpa" path="res://graphics/objects/pillow_large.png" id="3_nn560"]
+
+[node name="Bed" type="Node2D"]
+
+[node name="BedImage" type="Sprite2D" parent="."]
+position = Vector2(810, 206)
+texture = ExtResource("1_ydkou")
+
+[node name="PillowSmallImage" type="Sprite2D" parent="BedImage"]
+position = Vector2(-29, -118)
+rotation = 1.5708
+texture = ExtResource("2_gux4i")
+
+[node name="PillowLargeImage" type="Sprite2D" parent="BedImage"]
+position = Vector2(215, -10)
+texture = ExtResource("3_nn560")

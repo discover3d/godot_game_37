@@ -1,0 +1,102 @@
+[gd_scene load_steps=9 format=3 uid="uid://c13fk7lw0sq6c"]
+
+[ext_resource type="Script" uid="uid://b8e5nrpwcpwj6" path="res://Assets/Scripts/player.gd" id="1_7dd06"]
+[ext_resource type="Texture2D" uid="uid://gdpor7cwdfrt" path="res://Assets/Sprites/sprite.png" id="2_7dd06"]
+[ext_resource type="Script" uid="uid://d4cc6uv62bw5t" path="res://Assets/Scripts/animation_node.gd" id="2_38rej"]
+
+[sub_resource type="Animation" id="Animation_38rej"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("animation-node/Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_7dd06"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("animation-node/Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(0, 0, 32, 32), Rect2(32, 0, 32, 32), Rect2(64, 0, 32, 32), Rect2(96, 0, 32, 32), Rect2(128, 0, 32, 32), Rect2(160, 0, 32, 32), Rect2(192, 0, 32, 32), Rect2(224, 0, 32, 32), Rect2(256, 0, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_t1xgp"]
+resource_name = "move"
+length = 0.875
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("animation-node/Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(0, 32, 32, 32), Rect2(32, 32, 32, 32), Rect2(64, 32, 32, 32), Rect2(96, 32, 32, 32), Rect2(128, 32, 32, 32), Rect2(160, 32, 32, 32), Rect2(192, 32, 32, 32), Rect2(224, 32, 32, 32)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t1xgp"]
+_data = {
+&"RESET": SubResource("Animation_38rej"),
+&"idle": SubResource("Animation_7dd06"),
+&"move": SubResource("Animation_t1xgp")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7dd06"]
+radius = 4.99909
+height = 24.0
+
+[node name="player" type="CharacterBody2D"]
+slide_on_ceiling = false
+script = ExtResource("1_7dd06")
+speed = 5
+jump_power = 7
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)
+
+[node name="animation-node" type="Node2D" parent="." node_paths=PackedStringArray("player", "animation_player", "sprite")]
+script = ExtResource("2_38rej")
+player = NodePath("..")
+animation_player = NodePath("AnimationPlayer")
+sprite = NodePath("Sprite2D")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="animation-node"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_t1xgp")
+}
+autoplay = "move"
+
+[node name="Sprite2D" type="Sprite2D" parent="animation-node"]
+position = Vector2(1, -12.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_7dd06")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, -13)
+scale = Vector2(1.00018, 1)
+shape = SubResource("CapsuleShape2D_7dd06")

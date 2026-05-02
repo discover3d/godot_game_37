@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bko3d26hdjpy8"]
+
+[ext_resource type="Material" uid="uid://lh4ofdjxpnvr" path="res://addons/bifractal-water-transition-shader/materials/M_OceanWater.tres" id="1"]
+
+[sub_resource type="PlaneMesh" id="5"]
+material = ExtResource("1")
+size = Vector2(2000, 2000)
+subdivide_width = 1
+subdivide_depth = 1
+
+[node name="WaterPlane" type="MeshInstance3D"]
+mesh = SubResource("5")
